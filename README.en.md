@@ -286,6 +286,7 @@ No, and that is enforced: the renderer scans its own output for adjudicating wor
 - `.docx` is supported through `customs_read_docx`. `.doc` and `.wps` are a different binary format, and PDF is refused on purpose — a PDF table loses its cell structure, and reconstructing it yields a ledger that is wrong in ways the check cannot catch.
 - The engine, the rule pack and the table spec are compiled into `src/check.mjs`, so the package installs nothing at runtime.
 - Read-only: it reads the one `.docx` path you pass, opens it read-only, and refuses anything over 20 MB. No network, no writes, no credentials.
+- No telemetry: no usage analytics, no crash reporting, and no upload of the ledger; the material stays in your local client session.
 
 ## Development
 

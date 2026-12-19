@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: added explicit no-telemetry wording to the five-language safety boundaries and a `docs/USE-CASE.md` walkthrough of the synthetic ledger fixture with the real six-finding report. No code change.
+
 ## 0.1.0
 
 First release.

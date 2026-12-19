@@ -286,6 +286,7 @@ Não, e isso é forçado: o renderizador varre a própria saída e lança erro e
 - `.docx` é aceito via `customs_read_docx`. `.doc` e `.wps` são outro formato binário, e o PDF é recusado de propósito: uma tabela em PDF perde a estrutura de células e reconstruí-la produz um livro errado de formas que a verificação não detecta.
 - O motor, o pacote de regras e a especificação da tabela são compilados em `src/check.mjs`, então o pacote não instala nada em tempo de execução.
 - Somente leitura: abre o único caminho `.docx` informado, em modo leitura, e recusa qualquer coisa acima de 20 MB. Sem rede, sem escritas, sem credenciais.
+- Sem telemetria: sem análise de uso, sem relatório de falhas e sem envio do livro; o material fica na sessão local do seu cliente.
 
 ## Desenvolvimento
 

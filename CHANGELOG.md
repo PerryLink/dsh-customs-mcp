@@ -1,5 +1,10 @@
 # Changelog
 
+
+## [0.1.1] - 2026-12-21
+
+- Maintenance release: sync the latest repository state, metadata and documentation.
+
 ## Unreleased
 
 - Docs: added explicit no-telemetry wording to the five-language safety boundaries and a `docs/USE-CASE.md` walkthrough of the synthetic ledger fixture with the real six-finding report. No code change.

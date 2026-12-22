@@ -29,6 +29,10 @@ npx -y dsh-customs-mcp     # 或者免安装直接跑
 
 <sub>社区工具，与 DeepSeek 官方无关。唯一仓库：<https://github.com/PerryLink/dsh-customs-mcp>。</sub>
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**1,140**（2026-10-20 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-10-20:2026-12-21/dsh-customs-mcp)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## 它是什么
 
 这个 server 只做一件事：拿一份你已经整理好的报关台账，逐行核对它跟自己有没有矛盾。输入是台账本身（`{ "rows": [...] }` 或裸数组，JSON / YAML 都行），输出是一份 Markdown 报告——每条命中都带行号、字段名、实际值、依据要求、条款依据与建议核对方向，报告末尾永远有一段「未执行的检查」，把没跑的规则和原因列清楚。

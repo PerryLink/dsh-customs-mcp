@@ -29,6 +29,10 @@ npx -y dsh-customs-mcp     # o ejecutarlo sin instalar nada
 
 <sub>Herramienta de la comunidad, no afiliada a DeepSeek. Repositorio canónico: <https://github.com/PerryLink/dsh-customs-mcp>.</sub>
 
+<!-- automd:npm-downloads -->
+> Descargas acumuladas en npm: **1,140** (2026-10-20 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-10-20:2026-12-21/dsh-customs-mcp); conteo bruto de npm incl. CI/espejos/bots)
+<!-- /automd:npm-downloads -->
+
 ## Qué es
 
 El servidor hace una sola cosa: toma un libro de aduanas que ya has montado y comprueba, fila por fila, si el libro se contradice a sí mismo. La entrada es el libro (`{ "rows": [...] }` o un array plano; JSON y YAML valen igual). La salida es un informe Markdown en el que cada hallazgo lleva número de fila, nombre de campo, valor encontrado, lo que la comprobación esperaba, la cláusula en la que se apoya y una sugerencia de dónde mirar; el informe termina siempre con una sección que enumera las comprobaciones que no se ejecutaron y por qué.

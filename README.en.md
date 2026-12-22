@@ -29,6 +29,10 @@ npx -y dsh-customs-mcp     # or run it without installing
 
 <sub>Community tool, not affiliated with DeepSeek. Canonical repository: <https://github.com/PerryLink/dsh-customs-mcp>.</sub>
 
+<!-- automd:npm-downloads -->
+> npm total downloads: **1,140** (2026-10-20 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-10-20:2026-12-21/dsh-customs-mcp); raw npm count incl. CI/mirrors/bots)
+<!-- /automd:npm-downloads -->
+
 ## What it is
 
 This server does one thing: it takes a customs ledger you have already assembled and checks, row by row, whether the ledger contradicts itself. The input is the ledger itself (`{ "rows": [...] }` or a bare array; JSON and YAML both work). The output is a Markdown report in which every finding carries a row number, the field name, the value found, what the check expected, the clause it rests on and a suggested place to look — and the report always ends with a section listing the checks that did not run, and why.

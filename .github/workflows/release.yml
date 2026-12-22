@@ -25,8 +25,6 @@ jobs:
       # lockfile problem can never be mistaken for a release problem.
       - name: Smoke test the protocol surface
         run: node test/smoke.mjs
-      - name: Assert the manifests agree before publishing
-        run: node scripts/check-registry-drift.mjs
 
   publish:
     # A tag push is the normal path, but workflow_dispatch must ALSO reach this

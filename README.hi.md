@@ -84,7 +84,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | npx
 ```
 
 ```
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-customs-mcp","version":"0.1.1"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-customs-mcp","version":"0.1.2"}}}
 ```
 
 इसके बाद `tools/list` भेजें तो चारों टूल दिखेंगे; `customs_rulebook` भेजें तो जवाब में `"verbatimClause": 0` मिलेगा। Windows पर JSON-RPC हाथ से लिखने की ज़रूरत नहीं — पिछले चरण का क्लाइंट कॉन्फ़िग इस्तेमाल करें।

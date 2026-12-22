@@ -84,7 +84,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | npx
 ```
 
 ```
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-customs-mcp","version":"0.1.1"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-customs-mcp","version":"0.1.2"}}}
 ```
 
 Envía después `tools/list` y aparecen las cuatro herramientas; envía `customs_rulebook` y la respuesta trae `"verbatimClause": 0`. En Windows no hace falta escribir JSON-RPC a mano: basta con la configuración del paso anterior.

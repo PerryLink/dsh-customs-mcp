@@ -1,6 +1,6 @@
 {
   "name": "dsh-customs-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpName": "io.github.PerryLink/dsh-customs",
   "description": "Read-only MCP server that checks a Chinese customs declaration ledger for internal inconsistency.",
   "type": "module",

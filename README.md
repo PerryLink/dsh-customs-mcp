@@ -84,7 +84,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | npx
 ```
 
 ```
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-customs-mcp","version":"0.1.2"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-customs-mcp","version":"0.1.3"}}}
 ```
 
 再发 `tools/list` 应看到四个工具；发 `customs_rulebook` 应看到 `"verbatimClause": 0`。Windows 下不必手打 JSON-RPC——按上一步写进客户端配置即可。

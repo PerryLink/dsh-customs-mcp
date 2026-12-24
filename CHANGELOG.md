@@ -2,6 +2,11 @@
 
 
 
+
+## [0.1.3] - 2026-12-24
+
+- Compatibility update for DeepSeek Harness 0.4.0-alpha.1.
+
 ## [0.1.2] - 2026-12-23
 
 - Maintenance release: sync the latest repository state, metadata and documentation.
@@ -11,6 +16,8 @@
 - Maintenance release: sync the latest repository state, metadata and documentation.
 
 ## Unreleased
+
+- Compatibility: align with DeepSeek Harness 0.4.0-alpha.1 (`dsh-v0.4.0-alpha.1`); refresh devDependencies/toolchain pins, append-only peer/engines clauses, and the five-language README verification stamps.
 
 - Docs: added explicit no-telemetry wording to the five-language safety boundaries and a `docs/USE-CASE.md` walkthrough of the synthetic ledger fixture with the real six-finding report. No code change.
 

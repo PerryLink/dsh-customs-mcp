@@ -107,7 +107,8 @@ const textResult = (id, text, isError = false) => ({
   result: { content: [{ type: 'text', text }], ...(isError ? { isError: true } : {}) },
 })
 
-const callTool = async (name, args) => {
+const callTool = async (name, args, signal) => {
+  signal?.throwIfAborted()
   if (name === 'customs_schema') return SCHEMA_TEXT
   if (name === 'customs_rulebook') return JSON.stringify(rulebook(), null, 2)
   if (name === 'customs_check') {
@@ -125,7 +126,7 @@ const callTool = async (name, args) => {
     if (!args.path.toLowerCase().endsWith('.docx')) {
       throw new Error('only .docx is supported; convert .doc/.wps to .docx first, and do not use PDF')
     }
-    const buffer = await readFile(args.path)
+    const buffer = await readFile(args.path, signal ? { signal } : undefined)
     if (buffer.length > MAX_DOCX_BYTES) {
       throw new Error(`refusing a ${(buffer.length / 1024 / 1024).toFixed(1)} MB file; the limit is 20 MB`)
     }
@@ -135,18 +136,24 @@ const callTool = async (name, args) => {
   throw new Error(`unknown tool: ${name}`)
 }
 
-export async function handleRequest(req) {
+export async function handleRequest(req, options = {}) {
+  const signal = options?.signal
   switch (req.method) {
-    case 'initialize':
+    case 'initialize': {
+      const requestedVersion =
+        typeof req.params?.protocolVersion === 'string' && req.params.protocolVersion.trim() !== ''
+          ? req.params.protocolVersion
+          : PROTOCOL_VERSION
       return {
         jsonrpc: '2.0',
         id: req.id,
         result: {
-          protocolVersion: PROTOCOL_VERSION,
+          protocolVersion: requestedVersion,
           capabilities: { tools: {} },
           serverInfo: SERVER_INFO,
         },
       }
+    }
     case 'notifications/initialized':
       return null
     case 'ping':
@@ -159,7 +166,7 @@ export async function handleRequest(req) {
         return { jsonrpc: '2.0', id: req.id, error: { code: -32602, message: `Unknown tool: ${name}` } }
       }
       try {
-        return textResult(req.id, await callTool(name, args))
+        return textResult(req.id, await callTool(name, args, signal))
       } catch (error) {
         return textResult(req.id, `Error: ${error.message}`, true)
       }

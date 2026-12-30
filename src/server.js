@@ -56,6 +56,7 @@ const TOOLS = [
         },
       },
       required: ['material'],
+      additionalProperties: false,
     },
   },
   {
@@ -76,6 +77,7 @@ const TOOLS = [
         },
       },
       required: ['path'],
+      additionalProperties: false,
     },
   },
   {
@@ -86,18 +88,18 @@ const TOOLS = [
       'Call this first when assembling a ledger, because a column name the reader does not recognise is silently dropped and the corresponding rule then reports nothing. ' +
       'Read-only, no parameters, no network, no writes.',
     annotations: ANNOTATIONS_READ_ONLY,
-    inputSchema: { type: 'object', properties: {} },
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   },
   {
     name: 'customs_rulebook',
     title: 'List the rules and how many can quote their source',
     description:
-      'Return every rule in the pack: id, title, severity, the basis kind (direct clause / derived from principle / local configuration), the document and clause it cites, and whether the pack actually holds the verbatim clause text. ' +
+      'Return every rule in the pack: id, title, severity, the basis kind (direct clause / derived from principle / local configuration), the document and clause it cites, and whether the pack…' +
       'The `coverage` object states how many rules carry a verbatim clause and how many record that the clause was not obtained, so a reader can weigh the report instead of trusting it. ' +
       'This is the answer to "how much of this is actually backed by a quoted regulation" — the number is computed from the pack, not asserted. ' +
       'Read-only, no parameters, no network, no writes.',
     annotations: ANNOTATIONS_READ_ONLY,
-    inputSchema: { type: 'object', properties: {} },
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   },
 ]
 
